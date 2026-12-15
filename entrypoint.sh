@@ -30,7 +30,8 @@ echo "$MODEL_SHA256  /models/$MODEL_FILE" | sha256sum -c -
 # Tuned CPU profile (measured VM, 2 threads = OpenShip Starter):
 # Lite IQ4_XS tg ~3.0 tok/s, pp ~4.4 tok/s. KV q8_0 halves cache RAM,
 # ctx 4096, parallel 1 (one turn at a time, queue in gateway).
-exec llama-server -m "/models/$MODEL_FILE" \
+BIN="$(command -v llama-server || echo /app/llama-server)"
+exec "$BIN" -m "/models/$MODEL_FILE" \
   --host 0.0.0.0 --port "${PORT:-8080}" \
   --ctx-size 4096 -t 2 --parallel 1 \
   --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn auto \
