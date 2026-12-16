@@ -35,4 +35,5 @@ exec "$BIN" -m "/models/$MODEL_FILE" \
   --host 0.0.0.0 --port "${PORT:-8080}" \
   --ctx-size 4096 -t 2 --parallel 1 \
   --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn auto \
+  --repeat-penalty 1.15 --repeat-last-n 64 \
   ${NAE3_LITE_TOKEN:+--api-key "$NAE3_LITE_TOKEN"}
